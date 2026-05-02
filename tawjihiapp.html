@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tilly's Tawjihi Schedule 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;color:#1a1a1a;background:#f5f4f0;padding:16px}
+h1{font-size:20px;font-weight:600;margin-bottom:4px;color:#1a1a1a}
+.subtitle{font-size:13px;color:#666;margin-bottom:18px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:20px;padding:4px;background:#e8e6e0;border-radius:12px}
+.tab{flex:1;min-width:70px;padding:8px 6px;font-size:12px;font-weight:500;border:none;background:transparent;color:#666;cursor:pointer;border-radius:8px;transition:all .2s}
+.tab.active{background:#fff;color:#1a1a1a;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.page{display:none}.page.active{display:block}
+h2{font-size:16px;font-weight:600;margin-bottom:12px;color:#1a1a1a}
+h3{font-size:13px;font-weight:600;margin-bottom:8px;color:#555}
+.card{background:#fff;border:1px solid #e5e2d9;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.tip-box{background:#e8f4f0;border:1px solid #9fd5c0;border-radius:8px;padding:10px 14px;font-size:12px;color:#0a5540;margin-bottom:14px;line-height:1.5}
+.prayer-block{background:#e8f4f0;border-left:3px solid #0f6e56;padding:7px 10px;border-radius:0 8px 8px 0;font-size:12px;color:#0a4a36;margin:4px 0;line-height:1.4}
+.study-block{background:#eeedfe;border-left:3px solid #534ab7;padding:7px 10px;border-radius:0 8px 8px 0;font-size:12px;color:#2e2870;margin:4px 0;line-height:1.4}
+.food-block{background:#faeeda;border-left:3px solid #ba7517;padding:7px 10px;border-radius:0 8px 8px 0;font-size:12px;color:#5a3300;margin:4px 0;line-height:1.4}
+.break-block{background:#f1efe8;border-left:3px solid #888;padding:7px 10px;border-radius:0 8px 8px 0;font-size:12px;color:#444;margin:4px 0;line-height:1.4}
+.quran-block{background:#fbeaf0;border-left:3px solid #993556;padding:7px 10px;border-radius:0 8px 8px 0;font-size:12px;color:#5a1a2e;margin:4px 0;line-height:1.4}
+.workout-block{background:#e6f1fb;border-left:3px solid #185fa5;padding:7px 10px;border-radius:0 8px 8px 0;font-size:12px;color:#0a3a6e;margin:4px 0;line-height:1.4}
+.block-sub{font-size:11px;margin-top:3px;opacity:.75}
+select{font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid #ccc;background:#fff;color:#1a1a1a;cursor:pointer;margin-bottom:14px;width:100%}
+.week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.week-card{background:#fff;border:1px solid #e5e2d9;border-radius:12px;padding:12px}
+.wk-label{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.wk-title{font-size:12px;font-weight:600;margin-bottom:4px;line-height:1.35}
+.wk-dates{font-size:11px;color:#888;margin-bottom:6px}
+.badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 7px;border-radius:10px;margin:1px 2px}
+.b-coral{background:#faece7;color:#7a2a10}
+.b-purple{background:#eeedfe;color:#2e2870}
+.b-teal{background:#e1f5ee;color:#0a4a36}
+.b-blue{background:#e6f1fb;color:#0a3a6e}
+.b-amber{background:#faeeda;color:#5a3300}
+.section-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#888;margin:14px 0 8px}
+.checklist-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #f0ede6}
+.checklist-item:last-child{border-bottom:none}
+.check-box{width:18px;height:18px;min-width:18px;border:1.5px solid #bbb;border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;transition:all .2s;margin-top:1px}
+.check-box.done{background:#1D9E75;border-color:#1D9E75}
+.check-text{font-size:13px;cursor:pointer;line-height:1.4}
+.check-text.done{text-decoration:line-through;color:#aaa}
+.progress-wrap{background:#e8e6e0;border-radius:10px;height:7px;margin:10px 0 4px;overflow:hidden}
+.progress-bar{height:100%;border-radius:10px;background:#1D9E75;transition:width .4s}
+.progress-label{font-size:12px;color:#888;margin-top:4px}
+.prayer-table{width:100%;border-collapse:collapse;font-size:12px}
+.prayer-table th{font-weight:600;text-align:left;padding:7px 8px;border-bottom:1.5px solid #ddd;color:#888;font-size:11px}
+.prayer-table td{padding:6px 8px;border-bottom:1px solid #f0ede6;color:#1a1a1a}
+.prayer-table tr:last-child td{border-bottom:none}
+.tl-row{display:flex;gap:0;margin-bottom:0}
+.tl-left{min-width:72px;text-align:right;padding-right:12px;font-size:11px;color:#888;padding-top:5px;line-height:1.3}
+.tl-mid{display:flex;flex-direction:column;align-items:center}
+.tl-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.tl-line{width:2px;flex:1;min-height:28px;background:#ddd}
+.tl-right{flex:1;padding-left:12px;padding-bottom:16px}
+.tl-title{font-size:13px;font-weight:600;margin-bottom:2px;line-height:1.3}
+.tl-sub{font-size:12px;color:#666;line-height:1.4}
+</style>
+</head>
+<body>
+<h1>Tilly's Tawjihi Schedule 🌿</h1>
+<div class="subtitle">May 2 → July 15, 2026 · As-Salt, Jordan · Exams ~July 20</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showPage('daily')">Daily</button>
+  <button class="tab" onclick="showPage('plan')">Study Plan</button>
+  <button class="tab" onclick="showPage('checklist')">Checklists</button>
+  <button class="tab" onclick="showPage('prayer')">Prayer Times</button>
+  <button class="tab" onclick="showPage('timeline')">Timeline</button>
+</div>
+
+<!-- DAILY -->
+<div id="page-daily" class="page active">
+  <h2>Daily schedule</h2>
+  <select onchange="updateSchedule(this.value)">
+    <option value="weekday">Regular weekday (Sun–Thu)</option>
+    <option value="wed">Wednesday (dietitian 4:30)</option>
+    <option value="fri-off">Friday – grandparents day</option>
+    <option value="fri-home">Friday – home (light day)</option>
+    <option value="sat">Saturday (review day)</option>
+  </select>
+  <div class="tip-box" id="day-tip"></div>
+  <div class="card" id="schedule-card"></div>
+  <div class="tip-box" style="background:#faeeda;border-color:#e8a830;color:#5a3300">
+    <strong>Pomodoro rule:</strong> 50 minutes focused study → 10 minute real break (no phone during the 50 min). After 4 pomodoros take a longer 20–30 min break. Write down one thing you learned at the end of each pomodoro.
+  </div>
+</div>
+
+<!-- STUDY PLAN -->
+<div id="page-plan" class="page">
+  <h2>Study plan overview</h2>
+  <div class="tip-box">Your idea of 3 weeks per semester group is solid — I kept it. History gets the heaviest pomodoro load every day since it's your hardest. English is last because it's your easiest and needs the least time. Review buffer is generous (almost 4 weeks).</div>
+
+  <div class="section-title">The 4 phases</div>
+  <div class="week-grid">
+    <div class="week-card">
+      <div class="wk-label">Phase 1 · Weeks 1–3</div>
+      <div class="wk-title">History S1 + Arabic S1 + Islamic S1</div>
+      <div class="wk-dates">May 2 – May 22</div>
+      <div style="margin-top:6px"><span class="badge b-coral">History</span><span class="badge b-purple">Arabic</span><span class="badge b-teal">Islamic</span></div>
+    </div>
+    <div class="week-card">
+      <div class="wk-label">Phase 2 · Weeks 4–6</div>
+      <div class="wk-title">History S2 + Arabic S2 + Islamic S2</div>
+      <div class="wk-dates">May 23 – Jun 12</div>
+      <div style="margin-top:6px"><span class="badge b-coral">History</span><span class="badge b-purple">Arabic</span><span class="badge b-teal">Islamic</span></div>
+    </div>
+    <div class="week-card">
+      <div class="wk-label">Phase 3 · 4 days</div>
+      <div class="wk-title">English — both semesters</div>
+      <div class="wk-dates">Jun 13 – Jun 16</div>
+      <div style="margin-top:6px"><span class="badge b-blue">English</span></div>
+    </div>
+    <div class="week-card">
+      <div class="wk-label">Phase 4 · Weeks 7–10</div>
+      <div class="wk-title">Full review × 2 cycles</div>
+      <div class="wk-dates">Jun 17 – Jul 15</div>
+      <div style="margin-top:6px"><span class="badge b-amber">All subjects</span></div>
+    </div>
+  </div>
+
+  <div class="section-title">Weekly subject rotation (Phases 1 & 2)</div>
+  <div class="card">
+    <div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f0ede6"><div style="min-width:90px;font-size:12px;color:#888">Sun / Mon</div><div style="font-size:13px">History (heavy days — most pomodoros go to history)</div></div>
+    <div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f0ede6"><div style="min-width:90px;font-size:12px;color:#888">Tue</div><div style="font-size:13px">Arabic + Islamic (split day)</div></div>
+    <div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f0ede6"><div style="min-width:90px;font-size:12px;color:#888">Wed</div><div style="font-size:13px">Light study only — ends by 3pm for appointment</div></div>
+    <div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f0ede6"><div style="min-width:90px;font-size:12px;color:#888">Thu</div><div style="font-size:13px">History review + Islamic consolidation</div></div>
+    <div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f0ede6"><div style="min-width:90px;font-size:12px;color:#888">Fri (home)</div><div style="font-size:13px">Light Arabic reading or Quran focus — max 1–2 pomodoros</div></div>
+    <div style="display:flex;gap:8px;padding:7px 0"><div style="min-width:90px;font-size:12px;color:#888">Sat</div><div style="font-size:13px">Weekly self-test + planning next week</div></div>
+  </div>
+
+  <div class="section-title">A note on history (your hardest subject)</div>
+  <div class="tip-box">History in Tawjihi is heavy on memorisation and understanding events chronologically. My advice: make a one-page timeline for each major era/chapter as you go. When you review, cover the timeline and try to recall from memory. This works much better than re-reading. Budget 3 pomodoros per day to history in Phases 1–2, and 4 in review weeks.</div>
+</div>
+
+<!-- CHECKLISTS -->
+<div id="page-checklist" class="page">
+  <h2>Checklists</h2>
+  <select onchange="loadChecklist(this.value)" id="list-select">
+    <option value="daily">Daily checklist (every day)</option>
+    <option value="weekly">Weekly checklist (every Saturday)</option>
+    <option value="phase1">Phase 1 goals (S1 subjects)</option>
+    <option value="phase2">Phase 2 goals (S2 subjects)</option>
+    <option value="review">Review phase goals</option>
+  </select>
+  <div class="card" id="checklist-body"></div>
+  <div class="progress-label" id="progress-label">0 / 0 done</div>
+  <div class="progress-wrap"><div class="progress-bar" id="progress-bar" style="width:0%"></div></div>
+  <div style="margin-top:12px;display:flex;justify-content:flex-end">
+    <button onclick="resetChecks()" style="font-size:12px;padding:6px 14px;border:1px solid #ccc;border-radius:8px;background:#fff;cursor:pointer">Reset list</button>
+  </div>
+</div>
+
+<!-- PRAYER TIMES -->
+<div id="page-prayer" class="page">
+  <h2>Prayer times — As-Salt, Jordan</h2>
+  <div class="tip-box">Times from timesprayer.com for As-Salt. They shift daily — Fajr gets earlier through June (reaching ~3:50), then slightly later in July. Maghrib and Isha keep getting later into summer. Always cross-check with Athan app or your local mosque.</div>
+
+  <div class="section-title">Key periods for your schedule</div>
+  <div class="card">
+    <div style="padding:8px 0;border-bottom:1px solid #f0ede6"><div style="font-size:12px;font-weight:600">Early May (now)</div><div style="font-size:12px;margin-top:2px;color:#444">Fajr ~4:20 · Dhuhr 12:34 · Asr 4:14 · Maghrib 7:22 · Isha 8:48</div><div style="font-size:11px;color:#888;margin-top:2px">Wake 4am → Fajr → study by 5am</div></div>
+    <div style="padding:8px 0;border-bottom:1px solid #f0ede6"><div style="font-size:12px;font-weight:600">Late May</div><div style="font-size:12px;margin-top:2px;color:#444">Fajr ~3:55 · Dhuhr 12:35 · Asr 4:15 · Maghrib 7:42 · Isha 9:15</div><div style="font-size:11px;color:#888;margin-top:2px">Set alarm 3:40 to catch Fajr before it passes</div></div>
+    <div style="padding:8px 0;border-bottom:1px solid #f0ede6"><div style="font-size:12px;font-weight:600">June</div><div style="font-size:12px;margin-top:2px;color:#444">Fajr ~3:50 · Dhuhr 12:37 · Asr 4:17 · Maghrib 7:48 · Isha 9:24</div><div style="font-size:11px;color:#888;margin-top:2px">Isha reaches 9:26 — bedtime may push to 10pm some nights, that's okay</div></div>
+    <div style="padding:8px 0"><div style="font-size:12px;font-weight:600">July 1–15 (exam period)</div><div style="font-size:12px;margin-top:2px;color:#444">Fajr ~3:55–4:04 · Dhuhr 12:42 · Asr 4:22 · Maghrib 7:52 · Isha 9:24</div><div style="font-size:11px;color:#888;margin-top:2px">Fajr slightly later again — easier to catch. Isha still late.</div></div>
+  </div>
+
+  <div class="section-title">Monthly timetable sample</div>
+  <div class="card" style="overflow-x:auto">
+    <table class="prayer-table">
+      <thead><tr><th>Date</th><th>Fajr</th><th>Dhuhr</th><th>Asr</th><th>Maghrib</th><th>Isha</th></tr></thead>
+      <tbody>
+        <tr><td>May 2</td><td>4:21</td><td>12:34</td><td>4:14</td><td>7:23</td><td>8:48</td></tr>
+        <tr><td>May 10</td><td>4:11</td><td>12:34</td><td>4:14</td><td>7:29</td><td>8:56</td></tr>
+        <tr><td>May 20</td><td>4:02</td><td>12:34</td><td>4:14</td><td>7:36</td><td>9:06</td></tr>
+        <tr><td>May 31</td><td>3:54</td><td>12:35</td><td>4:16</td><td>7:43</td><td>9:16</td></tr>
+        <tr><td>Jun 10</td><td>3:51</td><td>12:37</td><td>4:17</td><td>7:48</td><td>9:23</td></tr>
+        <tr><td>Jun 20</td><td>3:51</td><td>12:39</td><td>4:19</td><td>7:52</td><td>9:27</td></tr>
+        <tr><td>Jul 1</td><td>3:55</td><td>12:41</td><td>4:22</td><td>7:53</td><td>9:27</td></tr>
+        <tr><td>Jul 10</td><td>4:00</td><td>12:42</td><td>4:23</td><td>7:51</td><td>9:24</td></tr>
+        <tr><td>Jul 15</td><td>4:04</td><td>12:43</td><td>4:24</td><td>7:50</td><td>9:22</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip-box" style="background:#faeeda;border-color:#e8a830;color:#5a3300">Surat Al-Baqara is long (~286 ayat). Split it: read roughly half after Fajr (around ayat 1–140) and the second half after Dhuhr. On days you can't — Surat Yasin is always barakah. Don't let perfect be the enemy of good.</div>
+</div>
+
+<!-- TIMELINE -->
+<div id="page-timeline" class="page">
+  <h2>Master timeline</h2>
+  <div class="tip-box">75 days until July 15. You have more time than you think — but only if you start today and stay consistent. This plan is designed so that even if you slip 3–4 days, you still finish on time.</div>
+
+  <div style="margin-top:16px">
+    <div class="tl-row">
+      <div class="tl-left">May 2</div>
+      <div class="tl-mid"><div class="tl-dot" style="background:#1D9E75"></div><div class="tl-line"></div></div>
+      <div class="tl-right"><div class="tl-title">Phase 1 begins — today</div><div class="tl-sub">History S1 + Arabic S1 + Islamic S1. Start with History chapter 1 this morning.</div></div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-left">May 22</div>
+      <div class="tl-mid"><div class="tl-dot" style="background:#534AB7"></div><div class="tl-line"></div></div>
+      <div class="tl-right"><div class="tl-title">Phase 1 complete</div><div class="tl-sub">Spend May 22–23 doing a mini self-test on everything from Semester 1 across all 3 subjects.</div></div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-left">May 24</div>
+      <div class="tl-mid"><div class="tl-dot" style="background:#D85A30"></div><div class="tl-line"></div></div>
+      <div class="tl-right"><div class="tl-title">Phase 2 begins</div><div class="tl-sub">History S2 + Arabic S2 + Islamic S2. Same structure as Phase 1.</div></div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-left">Jun 12</div>
+      <div class="tl-mid"><div class="tl-dot" style="background:#534AB7"></div><div class="tl-line"></div></div>
+      <div class="tl-right"><div class="tl-title">Phase 2 complete → English sprint</div><div class="tl-sub">Jun 13–16: English both semesters in 4 days. It's your easiest — focus, finish, done.</div></div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-left">Jun 17</div>
+      <div class="tl-mid"><div class="tl-dot" style="background:#BA7517"></div><div class="tl-line"></div></div>
+      <div class="tl-right"><div class="tl-title">Phase 4 — full review begins</div><div class="tl-sub">Week 1 of review: History (full both semesters). Heaviest subject first while your brain is fresh.</div></div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-left">Jun 24</div>
+      <div class="tl-mid"><div class="tl-dot" style="background:#BA7517"></div><div class="tl-line"></div></div>
+      <div class="tl-right"><div class="tl-title">Review week 2</div><div class="tl-sub">Arabic + Islamic + English revision. Past paper practice starts this week.</div></div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-left">Jul 1</div>
+      <div class="tl-mid"><div class="tl-dot" style="background:#BA7517"></div><div class="tl-line"></div></div>
+      <div class="tl-right"><div class="tl-title">Review week 3 — second full cycle</div><div class="tl-sub">All 4 subjects again. Focus on weakest spots identified in weeks 1–2.</div></div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-left">Jul 8</div>
+      <div class="tl-mid"><div class="tl-dot" style="background:#378ADD"></div><div class="tl-line"></div></div>
+      <div class="tl-right"><div class="tl-title">Final week — light review only</div><div class="tl-sub">No new material. Past papers. Sleep 7–8 hrs. Eat well. Walk. Your brain needs rest to consolidate.</div></div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-left">Jul 15</div>
+      <div class="tl-mid"><div class="tl-dot" style="background:#E24B4A"></div><div class="tl-line" style="background:transparent"></div></div>
+      <div class="tl-right"><div class="tl-title">Study ends 🌿</div><div class="tl-sub">Exams ~July 20. You're ready. Trust the work you put in.</div></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:8px;background:#e8f4f0;border-color:#9fd5c0">
+    <div style="font-size:13px;font-weight:600;color:#0a4a36;margin-bottom:6px">A note from your study therapist 💙</div>
+    <div style="font-size:12px;color:#0a4a36;line-height:1.6">Tilly, this is a hard few months — not gonna lie. You're starting from zero with 75 days. That's tight but absolutely doable. The most important thing isn't the perfect schedule — it's showing up every single day, even when you don't feel like it. Especially then. The days you study when it's hard are the ones that matter most. Pray, read Quran, eat your meals, sleep. Those aren't breaks from studying — they ARE the studying. Your brain consolidates memory while you sleep and rest. Take care of yourself and the results will follow. You've got this.</div>
+  </div>
+</div>
+
+<script>
+const schedules = {
+  weekday: {
+    tip: "Regular study day (Sun–Tue, Thu). Prayer times shift slightly each week. Check Prayer Times tab for the exact daily adhan. Wake goal: 4am to catch Fajr comfortably before it moves to 3:50ish by June.",
+    blocks: [
+      {t:"3:45–4:05", l:"Wake up, wudu, wash face", type:"break"},
+      {t:"~4:10–4:20 AM", l:"Fajr prayer + morning adhkar", type:"prayer", s:"Exact time shifts daily — see Prayer Times tab. By June it's ~3:50"},
+      {t:"4:30–5:00", l:"Surat Al-Baqara (first half, ~ayat 1–140) + tea", type:"quran"},
+      {t:"5:00–5:50", l:"Pomodoro 1 — History (chapter reading + notes)", type:"study"},
+      {t:"5:50–6:00", l:"10-min break — stretch, water, breathe", type:"break"},
+      {t:"6:00–6:50", l:"Pomodoro 2 — History (continued)", type:"study"},
+      {t:"6:50–7:00", l:"10-min break", type:"break"},
+      {t:"7:00–7:50", l:"Pomodoro 3 — Arabic or Islamic (alternates daily)", type:"study"},
+      {t:"7:50–8:00", l:"Breakfast prep", type:"food"},
+      {t:"8:00–8:30", l:"Breakfast 🍳", type:"food"},
+      {t:"8:30–9:00", l:"Morning routine — hygiene, get dressed, do your skincare", type:"break", s:"You deserve real time for this, habibti. Not rushing."},
+      {t:"9:00–9:50", l:"Pomodoro 4 — History review / second subject", type:"study"},
+      {t:"9:50–10:00", l:"Break", type:"break"},
+      {t:"10:00–10:20", l:"Morning snack 🍎", type:"food"},
+      {t:"10:20–11:10", l:"Pomodoro 5 — Arabic or Islamic (whichever wasn't earlier)", type:"study"},
+      {t:"11:10–12:30", l:"LONG BREAK ☁️ — rest, walk, phone, just breathe", type:"break", s:"Mandatory. Real break. No books. This is when your brain processes what you studied."},
+      {t:"~12:34", l:"Dhuhr prayer + Surat Al-Baqara (second half, ~ayat 140–286)", type:"prayer", s:"~12:34 consistently throughout May–July"},
+      {t:"1:00–1:15", l:"Lunch prep", type:"food"},
+      {t:"1:15–2:00", l:"Lunch 🍽️", type:"food"},
+      {t:"2:00–2:30", l:"Rest after lunch — lie down, no screens ideally", type:"break", s:"Naps here are scientifically good. Your memory consolidates."},
+      {t:"2:30–3:00", l:"Home workout 💪", type:"workout", s:"~30 mins. Keep it consistent but don't exhaust yourself in Jordanian summer heat."},
+      {t:"3:00–3:30", l:"Transition — shower, change, water", type:"break"},
+      {t:"~4:14–4:24", l:"Asr prayer", type:"prayer", s:"Shifts: ~4:14 in May → ~4:24 by mid-July"},
+      {t:"4:30–5:20", l:"Pomodoro 6 — Arabic or Islamic", type:"study"},
+      {t:"5:00–5:20", l:"Afternoon snack 🍊 (during break)", type:"food"},
+      {t:"5:20–5:30", l:"Break", type:"break"},
+      {t:"5:30–6:20", l:"Pomodoro 7 — History review or Islamic", type:"study"},
+      {t:"~7:23–7:53", l:"Maghrib prayer", type:"prayer", s:"Shifts: ~7:22 (May 2) → 7:52 (July). Adjust dinner time accordingly."},
+      {t:"7:30–8:00", l:"Dinner prep + light review of notes (no new material)", type:"food"},
+      {t:"8:00–8:30", l:"Dinner 🍽️", type:"food"},
+      {t:"8:30–9:00", l:"Optional Pomodoro 8 — very light only (re-reading notes)", type:"study", s:"Skip if tired. Tired studying is mostly wasted."},
+      {t:"~8:48–9:27", l:"Isha prayer", type:"prayer", s:"~8:48 in May, rising to 9:27 in late June/July. Adjust bedtime."},
+      {t:"9:00–9:30", l:"Sister time 💛 — talk, sit, just be together", type:"break", s:"Protected. No phones. No books. This matters."},
+      {t:"9:30–10:00", l:"Wind down + sleep", type:"break", s:"If Isha is late (9:20+), pray then sleep immediately. Protect 7+ hours."}
+    ]
+  },
+  wed: {
+    tip: "Wednesday — dietitian at 4:30pm. Keep the afternoon free. Lighter study day. Plan easier subjects (Arabic grammar, Islamic reading) for Wednesdays, not History heavy work.",
+    blocks: [
+      {t:"~Fajr", l:"Wake + Fajr prayer", type:"prayer"},
+      {t:"4:30–5:00", l:"Surat Al-Baqara (part 1) or Surat Yasin + tea", type:"quran"},
+      {t:"5:00–6:50", l:"Pomodoros 1–2 — Arabic (2 pomodoros)", type:"study"},
+      {t:"7:00–7:50", l:"Pomodoro 3 — Islamic", type:"study"},
+      {t:"8:00", l:"Breakfast 🍳", type:"food"},
+      {t:"8:30–9:00", l:"Morning routine", type:"break"},
+      {t:"9:00–10:50", l:"Pomodoros 4–5 — History (lighter pace)", type:"study"},
+      {t:"11:00–12:30", l:"Long break ☁️", type:"break"},
+      {t:"~12:34", l:"Dhuhr prayer + Surat Al-Baqara part 2", type:"prayer"},
+      {t:"1:00–2:00", l:"Lunch 🍽️", type:"food"},
+      {t:"2:00–2:30", l:"Short workout or just rest", type:"workout"},
+      {t:"2:30–3:00", l:"Light review — notes only, no new material", type:"study"},
+      {t:"3:00–4:00", l:"Get ready for appointment", type:"break"},
+      {t:"4:00", l:"Leave for dietitian appointment", type:"break"},
+      {t:"4:30–5:30", l:"Dietitian appointment", type:"break"},
+      {t:"~Asr", l:"Asr prayer (at appointment or on the way home)", type:"prayer"},
+      {t:"5:30–6:30", l:"Snack + travel home + decompress — no study", type:"food"},
+      {t:"~Maghrib", l:"Maghrib prayer", type:"prayer"},
+      {t:"7:30–8:30", l:"Dinner + family time 🍽️", type:"food"},
+      {t:"~Isha", l:"Isha prayer", type:"prayer"},
+      {t:"9:00–9:30", l:"Sister time 💛", type:"break"},
+      {t:"9:30", l:"Sleep", type:"break"}
+    ]
+  },
+  "fri-off": {
+    tip: "Friday at grandparents — leave ~1–2pm, home ~9–10pm. Morning is yours for Quran and rest. No real study today and no guilt about it.",
+    blocks: [
+      {t:"~Fajr", l:"Fajr prayer — sleep in after if your body needs it", type:"prayer"},
+      {t:"6:00–8:00", l:"Surat Al-Baqara (full, both parts) + breakfast", type:"quran", s:"Friday is blessed — prioritise Quran over books today"},
+      {t:"8:00–9:00", l:"Breakfast + morning routine, get dressed nicely", type:"food"},
+      {t:"9:00–10:30", l:"Light read over this week's notes — no pressure, 1 pomodoro max", type:"study", s:"Totally optional. If you don't feel like it, don't."},
+      {t:"10:30–12:00", l:"Free time — rest, family, prepare for grandparents", type:"break"},
+      {t:"~12:34", l:"Dhuhr prayer", type:"prayer"},
+      {t:"1:00–2:00", l:"Lunch before heading out 🍽️", type:"food"},
+      {t:"2:00–9:30", l:"Grandparents time 🌿 — fully present, no guilt", type:"break", s:"This is rest. This is family. This is also part of taking care of yourself."},
+      {t:"~Asr/Maghrib/Isha", l:"Prayers with family", type:"prayer"},
+      {t:"9:30–10:00", l:"Home + wind down", type:"break"},
+      {t:"10:00", l:"Sleep — you can sleep in a little Saturday if needed", type:"break"}
+    ]
+  },
+  "fri-home": {
+    tip: "Friday at home — recharge day. Light study is okay but don't push. Your brain needs proper rest at least one day a week to consolidate everything.",
+    blocks: [
+      {t:"~Fajr", l:"Fajr prayer", type:"prayer"},
+      {t:"5:00–6:30", l:"Surat Al-Baqara (full reading) + quiet time", type:"quran"},
+      {t:"7:00–8:00", l:"Breakfast + morning routine", type:"food"},
+      {t:"8:00–9:30", l:"Light study — Arabic grammar reading or Islamic revision", type:"study", s:"Max 1–2 pomodoros. No history today."},
+      {t:"9:30–11:00", l:"Free time — rest, something you enjoy", type:"break"},
+      {t:"~12:34", l:"Dhuhr prayer", type:"prayer"},
+      {t:"1:00–2:00", l:"Lunch + rest 🍽️", type:"food"},
+      {t:"2:00–4:00", l:"Nap or real free time", type:"break"},
+      {t:"~Asr", l:"Asr prayer", type:"prayer"},
+      {t:"4:30–5:20", l:"Optional: 1 pomodoro — history review if you feel like it", type:"study", s:"Only if you genuinely feel okay. No obligation."},
+      {t:"5:00", l:"Afternoon snack 🍊", type:"food"},
+      {t:"~Maghrib", l:"Maghrib prayer", type:"prayer"},
+      {t:"7:30–8:30", l:"Dinner + family 🍽️", type:"food"},
+      {t:"~Isha", l:"Isha prayer", type:"prayer"},
+      {t:"9:00–9:30", l:"Sister time 💛", type:"break"},
+      {t:"9:30", l:"Sleep", type:"break"}
+    ]
+  },
+  sat: {
+    tip: "Saturday — review day. The rule: NO new material on Saturday. Only test yourself on what you already covered this week. Also: plan next week.",
+    blocks: [
+      {t:"~Fajr", l:"Fajr prayer", type:"prayer"},
+      {t:"4:30–5:00", l:"Surat Al-Baqara part 1 + tea", type:"quran"},
+      {t:"5:00–6:50", l:"Self-test — History (close notes, write what you remember)", type:"study", s:"This is the most powerful study technique. It hurts. That's why it works."},
+      {t:"7:00–7:50", l:"Self-test — Arabic or Islamic", type:"study"},
+      {t:"8:00", l:"Breakfast 🍳", type:"food"},
+      {t:"8:30–9:00", l:"Morning routine", type:"break"},
+      {t:"9:00–10:30", l:"Workout + second snack + free time", type:"workout"},
+      {t:"~12:34", l:"Dhuhr + Surat Al-Baqara part 2", type:"prayer"},
+      {t:"1:00–2:00", l:"Lunch 🍽️", type:"food"},
+      {t:"2:00–3:30", l:"Weekly planning — check checklist, plan next week's subjects", type:"study", s:"1 pomodoro. Planning is studying."},
+      {t:"~Asr", l:"Asr prayer", type:"prayer"},
+      {t:"4:00–7:00", l:"Fully off afternoon 🌿", type:"break"},
+      {t:"~Maghrib", l:"Maghrib prayer", type:"prayer"},
+      {t:"7:30–8:30", l:"Dinner + family 🍽️", type:"food"},
+      {t:"~Isha", l:"Isha prayer", type:"prayer"},
+      {t:"9:00–9:30", l:"Sister time 💛", type:"break"},
+      {t:"9:30", l:"Sleep — you earned it", type:"break"}
+    ]
+  }
+};
+
+const checklists = {
+  daily: [
+    "Prayed all 5 prayers on time",
+    "Read Surat Al-Baqara (or Surat Yasin if genuinely short on time)",
+    "Completed at least 4 pomodoros of real study",
+    "No phone during pomodoro study blocks",
+    "Ate all meals: breakfast ~8am, snack ~10am, lunch ~2pm, snack ~5pm, dinner ~8–9pm",
+    "Drank enough water (crucial in Jordanian summer)",
+    "Did some movement — workout or at minimum a walk",
+    "Took a proper long break before 1pm — no books",
+    "Spent ~30 mins with my sister before bed",
+    "Slept by 9:30–10pm (or right after Isha if late)",
+    "Wrote down 3 things I learned today"
+  ],
+  weekly: [
+    "Reviewed all History notes from this week",
+    "Reviewed Arabic notes from this week",
+    "Reviewed Islamic notes from this week",
+    "Did at least one self-test (wrote answers from memory, not re-reading)",
+    "Kept daily checklist at least 5 out of 7 days",
+    "Wednesday dietitian appointment done",
+    "Planned next week's schedule and subject focus",
+    "Identified what was hardest and allocated more time to it next week",
+    "Had at least a half-day fully off",
+    "Checked in with myself honestly — how am I actually feeling?"
+  ],
+  phase1: [
+    "History S1: Read ALL chapters — first pass complete",
+    "History S1: Summary notes made for every chapter",
+    "History S1: Key dates, names, events memorised",
+    "History S1: Self-tested on all chapters (closed notes)",
+    "Arabic S1: Completed all reading comprehension units",
+    "Arabic S1: Grammar rules reviewed with written examples",
+    "Arabic S1: Wrote at least 2 practice essays",
+    "Islamic S1: Read all chapters — first pass",
+    "Islamic S1: Summary notes made",
+    "Islamic S1: Memorised required hadiths / ayat / concepts",
+    "Mini review weekend complete — self-tested all 3 subjects on May 22–23"
+  ],
+  phase2: [
+    "History S2: Read ALL chapters — first pass",
+    "History S2: Summary notes for every chapter",
+    "History S2: Key dates, names, events memorised",
+    "History S2: Self-tested on all chapters",
+    "Arabic S2: Completed all reading comprehension units",
+    "Arabic S2: Grammar reviewed + 2 practice essays written",
+    "Islamic S2: Read all chapters",
+    "Islamic S2: Summary notes + required memorisation done",
+    "English S1: Completed in sprint (reading, grammar, composition)",
+    "English S2: Completed in sprint",
+    "Phase 2 self-test done across all subjects before moving to review"
+  ],
+  review: [
+    "History full revision — both semesters in one sweep",
+    "Arabic full revision — both semesters",
+    "Islamic full revision — both semesters",
+    "English full revision — both semesters",
+    "Completed 2+ past exam papers for History",
+    "Completed 2+ past exam papers for Arabic",
+    "Completed 1+ past exam paper for Islamic",
+    "Completed 1+ past exam paper for English",
+    "Identified top 5 weak areas and did extra targeted review",
+    "Second full revision cycle done (week 3 of review)",
+    "Final week: light review only — no new material",
+    "Getting 7–8 hours sleep consistently in final week",
+    "All exam logistics sorted (ID, location, timing)",
+    "Told someone I trust that I'm proud of the work I did"
+  ]
+};
+
+let currentList = 'daily';
+let checks = {};
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>{
+    if(t.getAttribute('onclick').includes("'"+id+"'"))t.classList.add('active');
+  });
+}
+
+function getClass(type){
+  const map={prayer:'prayer-block',study:'study-block',food:'food-block',quran:'quran-block',workout:'workout-block',break:'break-block'};
+  return map[type]||'break-block';
+}
+
+function updateSchedule(key){
+  const s=schedules[key];
+  document.getElementById('day-tip').textContent=s.tip;
+  document.getElementById('schedule-card').innerHTML=s.blocks.map(b=>`
+    <div class="${getClass(b.type)}">
+      <strong>${b.t}</strong> — ${b.l}
+      ${b.s?`<div class="block-sub">${b.s}</div>`:''}
+    </div>
+  `).join('');
+}
+
+function loadChecklist(key){
+  currentList=key;
+  if(!checks[key])checks[key]={};
+  const items=checklists[key];
+  document.getElementById('checklist-body').innerHTML='<div style="padding:4px 0">'+items.map((item,i)=>`
+    <div class="checklist-item">
+      <div class="check-box ${checks[key][i]?'done':''}" onclick="toggle(${i})" id="cb${i}">${checks[key][i]?'✓':''}</div>
+      <div class="check-text ${checks[key][i]?'done':''}" onclick="toggle(${i})" id="ct${i}">${item}</div>
+    </div>
+  `).join('')+'</div>';
+  updateProgress();
+}
+
+function toggle(i){
+  const k=currentList;
+  checks[k][i]=!checks[k][i];
+  document.getElementById('cb'+i).className='check-box'+(checks[k][i]?' done':'');
+  document.getElementById('cb'+i).textContent=checks[k][i]?'✓':'';
+  document.getElementById('ct'+i).className='check-text'+(checks[k][i]?' done':'');
+  updateProgress();
+}
+
+function updateProgress(){
+  const k=currentList;
+  const total=checklists[k].length;
+  const done=Object.values(checks[k]||{}).filter(Boolean).length;
+  document.getElementById('progress-label').textContent=`${done} / ${total} done`;
+  document.getElementById('progress-bar').style.width=`${Math.round(done/total*100)}%`;
+}
+
+function resetChecks(){
+  checks[currentList]={};
+  loadChecklist(currentList);
+}
+
+updateSchedule('weekday');
+loadChecklist('daily');
+</script>
+</body>
+</html>
